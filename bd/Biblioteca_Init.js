@@ -5,7 +5,7 @@ a
 // Proyecto: Sistema de Gestión de Préstamos - Biblioteca Pere Maria (2º DAM)
 // Funcionalidad: Inicializa la base de datos en MongoDB (colecciones, esquemas
 //   de validación $jsonSchema, índices únicos y datos de prueba enlazados).
-// Autor(es): [Nombre Integrante 1 / Integrante 2 / Integrante 3]
+// Autor(es): Bogdan Nemes / Roberto Llorens / Jaime Perez
 // Ejecución: Ejecutar en mongosh o MongoDB Compass tras `use biblioteca_pere_maria`.
 // ============================================================================
 
