@@ -1,5 +1,3 @@
-a
-
 // ============================================================================
 // Archivo: /bd/init_bd.js
 // Proyecto: Sistema de Gestión de Préstamos - Biblioteca Pere Maria (2º DAM)
