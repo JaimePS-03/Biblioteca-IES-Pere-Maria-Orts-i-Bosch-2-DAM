@@ -24,7 +24,7 @@ En esta primera entrega se define el modelo conceptual (Entidad-Relación), el m
 
 ### 1.2. Diagrama Entidad-Relación completo
 
-![Diagrama Entidad-Relación completo](Entidad-Relacion-ProyectoIntermodular.jpeg)
+![Diagrama Entidad-Relación completo](img/Entidad-Relacion-ProyectoIntermodular.jpeg)
 
 *Figura 1. Diagrama Entidad-Relación completo (Usuario, Reseña, Préstamo, Libro, Ejemplar y Categoría).*
 
@@ -32,7 +32,7 @@ En esta primera entrega se define el modelo conceptual (Entidad-Relación), el m
 
 Al transformar el diagrama E-R al modelo relacional se normaliza el atributo multivaluado `autores[]` de `LIBRO` en la tabla `AUTOR_LIBRO`, se identifica `EJEMPLAR` mediante su código único vinculado a `id_libro`, y se reflejan las dos claves foráneas de `PRESTAMO` hacia `USUARIO`: `id_usuario` (socio solicitante) e `id_bibliotecario` (que admite `NULL` mientras el préstamo está en estado `solicitado` desde Android).
 
-![Modelo Relacional completo](Relacional-ProyectoIntermodular.jpeg)
+![Modelo Relacional completo](img/Relacional-ProyectoIntermodular.jpeg)
 
 *Figura 2. Modelo Relacional completo normalizado previo al paso a MongoDB.*
 
@@ -96,41 +96,41 @@ El script `/bd/init_bd.js` crea las cinco colecciones con sus esquemas `$jsonSch
 
 * Panel lateral con la base de datos y las 5 colecciones creadas (`usuario`, `categoria`, `libro`, `resena`, `prestamo`).
 
-![Vista general](vistageneral.jpeg)
+![Vista general](img/vistageneral.jpeg)
 
 * Captura de las pestañas *Documents* mostrando los documentos insertados.
 
-![Documentos categorías](docsCategoria.png)
+![Documentos categorías](img/docsCategoria.png)
 
-![Documentos libros](docsLibros.png)
+![Documentos libros](img/docsLibros.png)
 
-![Documentos prestamos](docsPrestamo.png)
+![Documentos prestamos](img/docsPrestamo.png)
 
-![Documentos reseñas](docsResena.png)
+![Documentos reseñas](img/docsResena.png)
 
-![Documentos usuarios](docsUsuarios.png)
+![Documentos usuarios](img/docsUsuarios.png)
 
 *  Captura de la pestaña *Validation* con el esquema activo.
 
-![Validacion categorías](valCategoria.png)
+![Validacion categorías](img/valCategoria.png)
 
-![Validacion libros](valLibro.png)
+![Validacion libros](img/valLibro.png)
 
-![Validacion prestamos](valPrestamo.png)
+![Validacion prestamos](img/valPrestamo.png)
 
-![Validacion reseñas](valResena.png)
+![Validacion reseñas](img/valResena.png)
 
-![Validacion usuarios](valUsuario.png)
+![Validacion usuarios](img/valUsuario.png)
 
 * Captura de la pestaña *Indexes* mostrando los índices `UNIQUE` (y `SPARSE` en `num_socio`).
 
-![Indexes categorías](indxCategoria.png)
+![Indexes categorías](img/indxCategoria.png)
 
-![Indexes libros](indxLibro.png)
+![Indexes libros](img/indxLibro.png)
 
-![Indexes prestamos](indxPrestamo.png)
+![Indexes prestamos](img/indxPrestamo.png)
 
-![Indexes reseñas](indxResena.png)
+![Indexes reseñas](img/indxResena.png)
 
-![Indexes usuarios](indxUsuario.png)
+![Indexes usuarios](img/indxUsuario.png)
 
