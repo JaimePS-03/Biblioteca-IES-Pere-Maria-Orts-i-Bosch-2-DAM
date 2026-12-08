@@ -215,7 +215,6 @@ db.createCollection("prestamo", {
 
 // Funcionalidad: Genera ObjectIds reutilizables para mantener la integridad
 //   referencial entre usuarios, categorías, libros, préstamos y reseñas.
-// Autor: [Nombre Integrante 3]
 
 const idAdmin = new ObjectId();
 const idBiblio = new ObjectId();
