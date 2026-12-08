@@ -2,7 +2,7 @@
  * Archivo: Datos_Prueba.js
  * Funcionalidad: Carga datos iniciales de prueba en la base de datos para poder
  * probar el modelo y trabajar sin depender de otras partes del sistema.
- * Autor(es): [Nombre Integrante 1 / Integrante 2 / Integrante 3]
+ * Autor(es): Bogdan Nemes / Roberto Llorens / Jaime Perez
  */
 
 // --------------------------------------------------------------------------
