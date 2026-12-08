@@ -1,11 +1,20 @@
-// Proyecto Intermodular 2º DAM - Biblioteca Pere Maria
-// Archivo: /bd/init_bd.js
-// Script completo: creación de colecciones con $jsonSchema, índices únicos y datos de ejemplo enlazados.
-// Ejecutar en MongoDB Compass (_MONGOSH) tras hacer: use biblioteca_pere_maria
+a
 
 // ============================================================================
-// 0. LIMPIEZA PREVIA (por si ya existían colecciones vacías o de pruebas)
+// Archivo: /bd/init_bd.js
+// Proyecto: Sistema de Gestión de Préstamos - Biblioteca Pere Maria (2º DAM)
+// Funcionalidad: Inicializa la base de datos en MongoDB (colecciones, esquemas
+//   de validación $jsonSchema, índices únicos y datos de prueba enlazados).
+// Autor(es): [Nombre Integrante 1 / Integrante 2 / Integrante 3]
+// Ejecución: Ejecutar en mongosh o MongoDB Compass tras `use biblioteca_pere_maria`.
 // ============================================================================
+
+// ============================================================================
+// 0. LIMPIEZA PREVIA
+// Funcionalidad: Elimina colecciones existentes antes de recrearlas para que
+//   el script sea repetible durante pruebas sin duplicar estructuras.
+// ============================================================================
+
 db.usuario.drop();
 db.categoria.drop();
 db.libro.drop();
@@ -14,7 +23,11 @@ db.prestamo.drop();
 
 // ============================================================================
 // 1. COLECCIÓN: usuario
+// Funcionalidad: Crea la colección de usuarios (admin, bibliotecario y socio)
+//   con validación $jsonSchema (campos obligatorios, formato de email/DNI y
+//   roles permitidos) e índices únicos en email, dni y num_socio.
 // ============================================================================
+
 db.createCollection("usuario", {
   validator: {
     $jsonSchema: {
@@ -52,13 +65,18 @@ db.createCollection("usuario", {
   }
 });
 
+// Índices únicos para evitar duplicidad de cuentas, documentos y carnés de socio
+
 db.usuario.createIndex({ email: 1 }, { unique: true });
 db.usuario.createIndex({ dni: 1 }, { unique: true });
 db.usuario.createIndex({ num_socio: 1 }, { unique: true, sparse: true });
 
 // ============================================================================
 // 2. COLECCIÓN: categoria
+// Funcionalidad: Crea la colección de categorías temáticas con validación
+//   $jsonSchema e índice único por nombre para clasificar los libros.
 // ============================================================================
+
 db.createCollection("categoria", {
   validator: {
     $jsonSchema: {
@@ -77,7 +95,11 @@ db.categoria.createIndex({ nombre: 1 }, { unique: true });
 
 // ============================================================================
 // 3. COLECCIÓN: libro (con ejemplares embebidos)
+// Funcionalidad: Crea la colección de libros con validación $jsonSchema,
+//   ejemplares embebidos (código, estado y ubicación) e índices únicos en
+//   isbn y ejemplares.codigo para controlar el catálogo y disponibilidad.
 // ============================================================================
+
 db.createCollection("libro", {
   validator: {
     $jsonSchema: {
@@ -129,7 +151,11 @@ db.libro.createIndex({ "ejemplares.codigo": 1 }, { unique: true });
 
 // ============================================================================
 // 4. COLECCIÓN: resena
+// Funcionalidad: Crea la colección de reseñas con validación de puntuación
+//   (1 a 5) e índice compuesto único (id_usuario, id_libro) para impedir que
+//   un mismo socio reseñe más de una vez el mismo libro.
 // ============================================================================
+
 db.createCollection("resena", {
   validator: {
     $jsonSchema: {
@@ -152,7 +178,11 @@ db.resena.createIndex({ id_usuario: 1, id_libro: 1 }, { unique: true });
 
 // ============================================================================
 // 5. COLECCIÓN: prestamo
+// Funcionalidad: Crea la colección de préstamos con validación de fechas,
+//   renovaciones (máximo 1) y estados del ciclo de vida (solicitado, activo,
+//   devuelto, retrasado, cancelado).
 // ============================================================================
+
 db.createCollection("prestamo", {
   validator: {
     $jsonSchema: {
@@ -178,9 +208,15 @@ db.createCollection("prestamo", {
 
 // ============================================================================
 // 6. DATOS DE EJEMPLO (SEED ENLAZADO)
+// Funcionalidad: Inserta datos iniciales coherentes y enlazados mediante
+//   ObjectId para probar roles, sanciones, catálogo, ejemplares, préstamos y
+//   reseñas sin depender de otras partes del sistema.
 // ============================================================================
 
-// --- IDs pregenerados para enlazar referencias de forma coherente ---
+// Funcionalidad: Genera ObjectIds reutilizables para mantener la integridad
+//   referencial entre usuarios, categorías, libros, préstamos y reseñas.
+// Autor: [Nombre Integrante 3]
+
 const idAdmin = new ObjectId();
 const idBiblio = new ObjectId();
 const idSocio1 = new ObjectId();
@@ -193,7 +229,9 @@ const idCatHistoria = new ObjectId();
 const idLibro1 = new ObjectId();
 const idLibro2 = new ObjectId();
 
-// --- Insertar usuarios ---
+// Funcionalidad: Inserta usuarios de ejemplo cubriendo los roles admin,
+//   bibliotecario y socio, incluyendo un socio sancionado para pruebas.
+
 db.usuario.insertMany([
   {
     _id: idAdmin,
@@ -267,7 +305,7 @@ db.usuario.insertMany([
   }
 ]);
 
-// --- Insertar categorías ---
+// Funcionalidad: Inserta categorías temáticas iniciales para clasificar libros.
 db.categoria.insertMany([
   {
     _id: idCatFiccion,
@@ -289,7 +327,8 @@ db.categoria.insertMany([
   }
 ]);
 
-// --- Insertar libros con ejemplares embebidos ---
+// Funcionalidad: Inserta libros enlazados a su categoría con ejemplares
+//   embebidos en distintos estados (prestado, reservado, disponible).
 db.libro.insertMany([
   {
     _id: idLibro1,
@@ -331,7 +370,9 @@ db.libro.insertMany([
   }
 ]);
 
-// --- Insertar préstamos (uno devuelto, uno activo y uno solicitado desde Android) ---
+// Funcionalidad: Inserta préstamos de prueba en estados devuelto, activo y
+//   solicitado vinculados a socio, libro, ejemplar y bibliotecario.
+
 db.prestamo.insertMany([
   {
     id_usuario: idSocio1,
@@ -371,7 +412,9 @@ db.prestamo.insertMany([
   }
 ]);
 
-// --- Insertar reseña (Carlos ya devolvió Dune, así que cumple la regla de negocio) ---
+// Funcionalidad: Inserta una reseña de prueba del socio1 sobre un libro ya
+//   devuelto, cumpliendo la regla de negocio de reseñar solo obras devueltas.
+
 db.resena.insertOne({
   id_usuario: idSocio1,
   id_libro: idLibro1,
@@ -381,4 +424,6 @@ db.resena.insertOne({
   visible: true
 });
 
+
+// Funcionalidad: Confirma por consola que el script ha finalizado correctamente.
 print("Base de datos inicializada correctamente con 5 colecciones, validaciones, índices y datos de prueba.");

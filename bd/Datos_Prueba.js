@@ -1,3 +1,15 @@
+/**
+ * Archivo: Datos_Prueba.js
+ * Funcionalidad: Carga datos iniciales de prueba en la base de datos para poder
+ * probar el modelo y trabajar sin depender de otras partes del sistema.
+ * Autor(es): [Nombre Integrante 1 / Integrante 2 / Integrante 3]
+ */
+
+// --------------------------------------------------------------------------
+// 1. USUARIO
+// Funcionalidad: Inserta usuarios de prueba con distintos roles ("socio" y
+// "bibliotecario") para probar permisos, perfiles y asignación de préstamos.
+// --------------------------------------------------------------------------
 db.Usuario.insertMany([
   {
     _id: "U001",
@@ -91,9 +103,11 @@ db.Usuario.insertMany([
   }
 ]);
 
-// ==========================================
+// --------------------------------------------------------------------------
 // 2. CATEGORIA
-// ==========================================
+// Funcionalidad: Inserta categorías literarias base para clasificar los libros
+// del catálogo y filtrar por temática.
+// --------------------------------------------------------------------------
 
 db.Categoria.insertMany([
   {
@@ -128,9 +142,11 @@ db.Categoria.insertMany([
   }
 ]);
 
-// ==========================================
+// --------------------------------------------------------------------------
 // 3. LIBRO
-// ==========================================
+// Funcionalidad: Inserta obras del catálogo enlazadas mediante categoria_id
+// con sus datos bibliográficos y valoración media inicial.
+// --------------------------------------------------------------------------
 
 db.Libro.insertMany([
   {
@@ -210,9 +226,11 @@ db.Libro.insertMany([
   }
 ]);
 
-// ==========================================
+// --------------------------------------------------------------------------
 // 4. EJEMPLAR
-// ==========================================
+// Funcionalidad: Inserta copias físicas asociadas a cada libro (libro_id) con
+// su ubicación y estado ("disponible" o "prestado") para controlar el stock.
+// --------------------------------------------------------------------------
 
 db.Ejemplar.insertMany([
   {
@@ -252,9 +270,11 @@ db.Ejemplar.insertMany([
   }
 ]);
 
-// ==========================================
+// --------------------------------------------------------------------------
 // 5. RESEÑA
-// ==========================================
+// Funcionalidad: Inserta valoraciones y comentarios de socios sobre libros
+// (usuario_id y libro_id) para comprobar el historial y las opiniones.
+// --------------------------------------------------------------------------
 
 db.Reseña.insertMany([
   {
@@ -304,9 +324,11 @@ db.Reseña.insertMany([
   }
 ]);
 
-// ==========================================
+// --------------------------------------------------------------------------
 // 6. PRESTAMO
-// ==========================================
+// Funcionalidad: Inserta préstamos en estados "activo" y "devuelto" enlazando
+// socio (usuario_id), bibliotecario (bibliotecario_id) y ejemplar (ejemplar_codigo).
+// --------------------------------------------------------------------------
 
 db.Prestamo.insertMany([
   {
